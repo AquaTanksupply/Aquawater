@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaTank Supply - Professional Water Tank Distribution Network</title>
+    <meta name="description" content="Reliable water tank supply network connecting tank owners with customers. Efficient distribution and management.">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i {
+            font-size: 2rem;
+            color: #00d4ff;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #00d4ff;
+        }
+        .cta-btn {
+            background: #ff6b35;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .cta-btn:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30,60,114,0.9), rgba(42,82,152,0.9)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23e3f2fd" width="1200" height="600"/><circle fill="%2300d4ff" opacity="0.3" cx="200" cy="150" r="80"/><circle fill="%23ff6b35" opacity="0.2" cx="900" cy="400" r="120"/><path fill="%231e3c72" opacity="0.1" d="M0 500 Q300 400 600 500 T1200 500 V600 H0 Z"/></svg>');
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Contact Cards */
+        .contact-section {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+        }
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .contact-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s;
+            border-top: 5px solid #1e3c72;
+        }
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        .contact-card i {
+            font-size: 3rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+        .contact-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        .phone-link {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0.5rem;
+            transition: all 0.3s;
+        }
+        .phone-link:hover {
+            background: #128C7E;
+            transform: scale(1.05);
+        }
+        .email-link {
+            display: inline-block;
+            background: #1e3c72;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0.5rem;
+            transition: all 0.3s;
+        }
+        .email-link:hover {
+            background: #2a5298;
+            transform: scale(1.05);
+        }
+        
+        /* Tank Owners Section */
+        .owners-section {
+            padding: 100px 0;
+            background: white;
+        }
+        .owners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .owner-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .owner-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b35, #1e3c72, #00d4ff);
+        }
+        .owner-card h4 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        .owner-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #28a745;
+            color: white;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 3rem 0 1rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #00d4ff;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        .social-links a:hover {
+            color: #00d4ff;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <i class="fas fa-tint"></i>
+                AquaTank Supply
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#owners">Tank Owners</a></li>
+            </ul>
+            <a href="tel:7425096223" class="cta-btn">Call Now</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero fade-in">
+        <div class="container">
+            <h1>Professional Water Tank Supply Network</h1>
+            <p>Connecting reliable tank owners with customers across the region. Efficient distribution, quality water, and seamless management.</p>
+            <a href="tel:7425096223" class="cta-btn">Contact Us Now <i class="fab fa-whatsapp"></i></a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title fade-in">Get In Touch</h2>
+            <div class="contact-cards">
+                <div class="contact-card fade-in">
+                    <i class="fas fa-phone"></i>
+                    <h3>Call or WhatsApp</h3>
+                    <p>7425096223</p>
+                    <a href="https://wa.me/917425096223" class="phone-link" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="tel:7425096223" class="phone-link">
+                        <i class="fas fa-phone"></i> Call
+                    </a>
+                </div>
+                <div class="contact-card fade-in">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email Us</h3>
+                    <p>amitchoudhary.aam31@gmail.com</p>
+                    <a href="mailto:amitchoudhary.aam31@gmail.com" class="email-link">
+                        <i class="fas fa-envelope"></i> Send Email
+                    </a>
+                </div>
+                <div class="contact-card fade-in">
+                    <i class="fas fa-truck"></i>
+                    <h3>Business Hours</h3>
+                    <p>24/7 Supply Network<br>Quick Response Guaranteed</p>
+                    <a href="#owners" class="email-link">View Tank Owners</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tank Owners Section -->
+    <section id="owners" class="owners-section">
+        <div class="container">
+            <h2 class="section-title fade-in">Our Tank Owner Network</h2>
+            <p class="fade-in" style="text-align: center; font-size: 1.2rem; color: #666; margin-bottom: 3rem;">
+                Dedicated tank owners serving your area with clean, reliable water supply
+            </p>
+            <div class="owners-grid">
+                <div class="owner-card fade-in">
+                    <h4>Tank Owner - North Zone</h4>
+                    <p>5000L capacity tanks available for immediate delivery. Serving residential and commercial areas.</p>
+                    <span class="status-badge">Active</span>
+                </div>
+                <div class="owner-card fade-in">
+                    <h4>Tank Owner - East Zone</h4>
+                    <p>7500L super tanks for large events and construction sites. Fastest delivery in region.</p>
+                    <span class="status-badge">Active</span>
+                </div>
+                <div class="owner-card fade-in">
+                    <h4>Tank Owner - South Zone</h4>
+                    <p>3000L mini tanks perfect for homes and small offices. Guaranteed water quality.</p>
+                    <span class="status-badge">Active</span>
+                </div>
+                <div class="owner-card fade-in">
+                    <h4>Tank Owner - West Zone</h4>
+                    <p>10000L mega tanks for industrial use. Bulk supply specialist.</p>
+                    <span class="status-badge">Active</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-tint"></i> AquaTank Supply</h4>
+                    <p>Your trusted partner for professional water tank distribution. Connecting tank owners with customers seamlessly.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> 7425096223</p>
+                    <p><i class="fas fa-whatsapp"></i> WhatsApp: 7425096223</p>
+                    <p><i class="fas fa-envelope"></i> amitchoudhary.aam31@gmail.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <p><a href="#home" style="color: #ccc;">Home</a></p>
+                    <p><a href="#contact" style="color: #ccc;">Contact</a></p>
+                    <p><a href="#owners" style="color: #ccc;">Tank Owners</a></p>
+                </div>
+            </div>
+            <div class="social-links">
+                <a href="https://wa.me/917425096223" target="_blank"><i class="fab fa-whatsapp fa-2x"></i></a>
+                <a href="tel:7425096223"><i class="fas fa-phone fa-2x"></i></a>
+                <a href="mailto:amitchoudhary.aam31@gmail.com"><i class="fas fa-envelope fa-2x"></i></a>
+            </div>
+            <p style="margin-top: 2rem; color: #ccc; font-size: 0.9rem;">© 2024 AquaTank Supply. All rights reserved. | Professional Water Distribution Network</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Fade in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // WhatsApp click tracking
+        document.querySelectorAll('.phone-link').forEach(link => {
+            link.addEventListener('click', () => {
+                gtag?.('event', 'whatsapp_click', {
+                    'event_category': 'engagement',
+                    'event_label': 'WhatsApp Contact'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
